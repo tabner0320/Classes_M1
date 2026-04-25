@@ -12,3 +12,4 @@ C:\Users\Theo\Desktop\My CSharp Projects\Classes_M1\obj\Debug\net10.0\refint\Cla
 C:\Users\Theo\Desktop\My CSharp Projects\Classes_M1\obj\Debug\net10.0\Classes_M1.pdb
 C:\Users\Theo\Desktop\My CSharp Projects\Classes_M1\obj\Debug\net10.0\Classes_M1.genruntimeconfig.cache
 C:\Users\Theo\Desktop\My CSharp Projects\Classes_M1\obj\Debug\net10.0\ref\Classes_M1.dll
+C:\Users\Theo\Desktop\My CSharp Projects\Classes_M1\obj\Debug\net10.0\Classes_M1.sourcelink.json
