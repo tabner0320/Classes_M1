@@ -1,26 +1,21 @@
-﻿using Classes_M1;
+﻿Console.WriteLine("Creating customers...");
 
-string firstName = "Tim";
-string lastName = "Shao";
+BankCustomer customer1 = new BankCustomer("Tim", "Shao");
+BankCustomer customer2 = new BankCustomer("Lisa", "Shao");
 
-BankCustomer customer1 = new BankCustomer(firstName, lastName);
+Console.WriteLine(customer1.DisplayCustomerInfo());
 
-firstName = "Lisa";
-BankCustomer customer2 = new BankCustomer(firstName, lastName);
+Console.WriteLine("\nCreating accounts...");
 
-firstName = "Sandy";
-lastName = "Zoeng";
-BankCustomer customer3 = new BankCustomer(firstName, lastName);
-
-Console.WriteLine($"Customer 1: {customer1.FirstName} {customer1.LastName} {customer1.CustomerId}");
-Console.WriteLine($"Customer 2: {customer2.FirstName} {customer2.LastName} {customer2.CustomerId}");
-Console.WriteLine($"Customer 3: {customer3.FirstName} {customer3.LastName} {customer3.CustomerId}");
-
-// Create accounts
 BankAccount account1 = new BankAccount(customer1.CustomerId);
 BankAccount account2 = new BankAccount(customer2.CustomerId, 1500, "Checking");
-BankAccount account3 = new BankAccount(customer3.CustomerId, 2500, "Checking");
 
-Console.WriteLine($"Account 1: #{account1.AccountNumber}, {account1.AccountType}, ${account1.Balance}, ID {account1.CustomerId}");
-Console.WriteLine($"Account 2: #{account2.AccountNumber}, {account2.AccountType}, ${account2.Balance}, ID {account2.CustomerId}");
-Console.WriteLine($"Account 3: #{account3.AccountNumber}, {account3.AccountType}, ${account3.Balance}, ID {account3.CustomerId}");
+account1.Deposit(500);
+account2.Withdraw(200);
+account2.Transfer(account1, 300);
+
+Console.WriteLine(account1.DisplayAccountInfo());
+
+Console.WriteLine("\nExtension methods:");
+Console.WriteLine(customer1.GreetCustomer());
+Console.WriteLine(account2.CanWithdraw(2000));

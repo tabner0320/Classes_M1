@@ -1,14 +1,12 @@
-namespace Classes_M1;
-
 public class BankAccount
 {
     private static int s_nextAccountNumber;
-
-    public readonly int AccountNumber;
-    public double Balance = 0;
     public static double InterestRate;
-    public string AccountType = "Checking";
-    public readonly string CustomerId;
+
+    public int AccountNumber { get; }
+    public string CustomerId { get; }
+    public double Balance { get; private set; } = 0;
+    public string AccountType { get; set; } = "Checking";
 
     static BankAccount()
     {
@@ -19,15 +17,50 @@ public class BankAccount
 
     public BankAccount(string customerIdNumber)
     {
-        this.AccountNumber = s_nextAccountNumber++;
-        this.CustomerId = customerIdNumber;
+        AccountNumber = s_nextAccountNumber++;
+        CustomerId = customerIdNumber;
     }
 
     public BankAccount(string customerIdNumber, double balance, string accountType)
     {
-        this.AccountNumber = s_nextAccountNumber++;
-        this.CustomerId = customerIdNumber;
-        this.Balance = balance;
-        this.AccountType = accountType;
+        AccountNumber = s_nextAccountNumber++;
+        CustomerId = customerIdNumber;
+        Balance = balance;
+        AccountType = accountType;
+    }
+
+    public void Deposit(double amount)
+    {
+        if (amount > 0) Balance += amount;
+    }
+
+    public bool Withdraw(double amount)
+    {
+        if (amount > 0 && Balance >= amount)
+        {
+            Balance -= amount;
+            return true;
+        }
+        return false;
+    }
+
+    public bool Transfer(BankAccount target, double amount)
+    {
+        if (Withdraw(amount))
+        {
+            target.Deposit(amount);
+            return true;
+        }
+        return false;
+    }
+
+    public void ApplyInterest()
+    {
+        Balance += Balance * InterestRate;
+    }
+
+    public string DisplayAccountInfo()
+    {
+        return $"Account #: {AccountNumber}, Balance: {Balance}, Type: {AccountType}";
     }
 }
