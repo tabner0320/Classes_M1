@@ -1,10 +1,12 @@
-public class BankCustomer
+namespace Classes_M1;
+
+public partial class BankCustomer : IBankCustomer
 {
     private static int s_nextCustomerId;
     private string _firstName = "Tim";
     private string _lastName = "Shao";
 
-    public readonly string CustomerId;
+    public string CustomerId { get; }
 
     public string FirstName
     {
@@ -31,41 +33,10 @@ public class BankCustomer
         CustomerId = (s_nextCustomerId++).ToString("D10");
     }
 
-    public string ReturnFullName()
+    public BankCustomer(BankCustomer existing)
     {
-        return $"{FirstName} {LastName}";
-    }
-
-    public void UpdateName(string firstName, string lastName)
-    {
-        FirstName = firstName;
-        LastName = lastName;
-    }
-
-    public string DisplayCustomerInfo()
-    {
-        return $"Customer ID: {CustomerId}, Name: {ReturnFullName()}";
-    }
-}namespace Classes_M1;
-
-public class BankCustomer
-{
-    private static int s_nextCustomerId;
-
-    public string FirstName = "Tim";
-    public string LastName = "Shao";
-    public readonly string CustomerId;
-
-    static BankCustomer()
-    {
-        Random random = new Random();
-        s_nextCustomerId = random.Next(10000000, 20000000);
-    }
-
-    public BankCustomer(string firstName, string lastName)
-    {
-        FirstName = firstName;
-        LastName = lastName;
-        this.CustomerId = (s_nextCustomerId++).ToString("D10");
+        FirstName = existing.FirstName;
+        LastName = existing.LastName;
+        CustomerId = (s_nextCustomerId++).ToString("D10");
     }
 }

@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Theo\\Desktop\\My CSharp Projects\\Classes_M1\\Classes_M1.csproj",
+      "projectUniqueName": "C:\\Users\\Theo\\Desktop\\Classes_M1\\Classes_M1.csproj",
       "projectName": "Classes_M1",
-      "projectPath": "C:\\Users\\Theo\\Desktop\\My CSharp Projects\\Classes_M1\\Classes_M1.csproj",
+      "projectPath": "C:\\Users\\Theo\\Desktop\\Classes_M1\\Classes_M1.csproj",
       "packagesPath": "C:\\Users\\Theo\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Theo\\Desktop\\My CSharp Projects\\Classes_M1\\obj\\",
+      "outputPath": "C:\\Users\\Theo\\Desktop\\Classes_M1\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\Theo\\AppData\\Roaming\\NuGet\\NuGet.Config"

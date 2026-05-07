@@ -1,19 +1,30 @@
-public class BankAccount
+using System.IO;
+using System;
+namespace Classes_M1;
+
+public class BankAccount : IBankAccount
 {
     private static int s_nextAccountNumber;
-    public static double InterestRate;
+
+    public static double OverdraftRate { get; private set; }
+    public static double MaxOverdraftFee { get; private set; }
 
     public int AccountNumber { get; }
     public string CustomerId { get; }
-    public double Balance { get; private set; } = 0;
+    public double Balance { get; protected set; } = 0;
     public string AccountType { get; set; } = "Checking";
 
-    static BankAccount()
-    {
-        Random random = new Random();
-        s_nextAccountNumber = random.Next(10000000, 20000000);
-        InterestRate = 0;
-    }
+    // changed from static field to virtual property
+    public virtual double InterestRate { get; protected set; }
+
+   static BankAccount()
+{
+    Random random = new Random();
+    s_nextAccountNumber = random.Next(10000000, 20000000);
+
+    OverdraftRate = 0.05;
+    MaxOverdraftFee = 10;
+}
 
     public BankAccount(string customerIdNumber)
     {
@@ -21,7 +32,7 @@ public class BankAccount
         CustomerId = customerIdNumber;
     }
 
-    public BankAccount(string customerIdNumber, double balance, string accountType)
+    public BankAccount(string customerIdNumber, double balance = 200, string accountType = "Checking")
     {
         AccountNumber = s_nextAccountNumber++;
         CustomerId = customerIdNumber;
@@ -29,21 +40,28 @@ public class BankAccount
         AccountType = accountType;
     }
 
-    public void Deposit(double amount)
+public void Deposit(double amount)
+{
+    Balance += amount;
+
+    File.AppendAllText("Data/log.txt",
+        $"Deposit: {amount} | New Balance: {Balance} | {DateTime.Now}\n");
+}
+
+public virtual bool Withdraw(double amount)
+{
+    if (amount > 0 && Balance >= amount)
     {
-        if (amount > 0) Balance += amount;
+        Balance -= amount;
+
+        File.AppendAllText("Data/log.txt",
+            $"Withdraw: {amount} | New Balance: {Balance} | {DateTime.Now}\n");
+
+        return true;
     }
 
-    public bool Withdraw(double amount)
-    {
-        if (amount > 0 && Balance >= amount)
-        {
-            Balance -= amount;
-            return true;
-        }
-        return false;
-    }
-
+    return false;
+}
     public bool Transfer(BankAccount target, double amount)
     {
         if (Withdraw(amount))
@@ -51,6 +69,7 @@ public class BankAccount
             target.Deposit(amount);
             return true;
         }
+
         return false;
     }
 
@@ -59,8 +78,9 @@ public class BankAccount
         Balance += Balance * InterestRate;
     }
 
-    public string DisplayAccountInfo()
+    // changed to virtual
+    public virtual string DisplayAccountInfo()
     {
-        return $"Account #: {AccountNumber}, Balance: {Balance}, Type: {AccountType}";
+        return $"Account #: {AccountNumber}, Balance: {Balance:C}, Type: {AccountType}, Interest Rate: {InterestRate:P}, Customer ID: {CustomerId}";
     }
 }

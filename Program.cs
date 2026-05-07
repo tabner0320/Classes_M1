@@ -1,21 +1,48 @@
-﻿Console.WriteLine("Creating customers...");
+﻿using System;
+using System.IO;
+using System.Text.Json;
+using Classes_M1;
 
-BankCustomer customer1 = new BankCustomer("Tim", "Shao");
-BankCustomer customer2 = new BankCustomer("Lisa", "Shao");
+class Program
+{
+    static void Main()
+    {
+        string folderPath = Path.Combine(Directory.GetCurrentDirectory(), "Data");
 
-Console.WriteLine(customer1.DisplayCustomerInfo());
+        if (!Directory.Exists(folderPath))
+        {
+            Directory.CreateDirectory(folderPath);
+        }
 
-Console.WriteLine("\nCreating accounts...");
+        var account = new BankAccount("123");
 
-BankAccount account1 = new BankAccount(customer1.CustomerId);
-BankAccount account2 = new BankAccount(customer2.CustomerId, 1500, "Checking");
+        // simulate activity
+        account.Deposit(100);
+        account.Withdraw(25);
 
-account1.Deposit(500);
-account2.Withdraw(200);
-account2.Transfer(account1, 300);
+        // create object
+        var transaction = new
+        {
+            Type = "Deposit",
+            Amount = 100,
+            Balance = account.Balance,
+            Date = DateTime.Now
+        };
 
-Console.WriteLine(account1.DisplayAccountInfo());
+        // serialize
+        string json = JsonSerializer.Serialize(transaction);
 
-Console.WriteLine("\nExtension methods:");
-Console.WriteLine(customer1.GreetCustomer());
-Console.WriteLine(account2.CanWithdraw(2000));
+        Console.WriteLine("\nJSON OUTPUT:");
+        Console.WriteLine(json);
+
+        // save to file
+        string filePath = Path.Combine(folderPath, "transaction.json");
+        File.WriteAllText(filePath, json);
+
+        // read from file
+        string jsonFromFile = File.ReadAllText(filePath);
+
+        Console.WriteLine("\nREAD FROM FILE:");
+        Console.WriteLine(jsonFromFile);
+    }
+}

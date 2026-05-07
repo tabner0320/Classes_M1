@@ -1,3 +1,5 @@
+namespace Classes_M1;
+
 public static class BankCustomerExtensions
 {
     public static bool IsValidCustomerId(this BankCustomer customer)
