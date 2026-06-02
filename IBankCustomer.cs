@@ -6,7 +6,11 @@ public interface IBankCustomer
     string FirstName { get; set; }
     string LastName { get; set; }
 
+    IReadOnlyList<IBankAccount> Accounts { get; }
+
     string ReturnFullName();
     void UpdateName(string firstName, string lastName);
     string DisplayCustomerInfo();
+
+    void AddAccount(IBankAccount account);
 }

@@ -17,4 +17,9 @@ public partial class BankCustomer
     {
         return $"Customer ID: {CustomerId}, Name: {ReturnFullName()}";
     }
+
+    public void AddAccount(IBankAccount account)
+    {
+        _accounts.Add(account);
+    }
 }
